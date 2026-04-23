@@ -1,83 +1,131 @@
-Este documento describe como esta estructurado el pipeline actual, como se maneja la calidad de datos.
+# Diseño del pipeline
+
+Este documento cuenta **qué hace** el proyecto, **por qué** se tomaron ciertas decisiones y **qué limitaciones** tiene.
 
 ---
 
-## 1. Modelo de datos y arquitectura
+## 1. Qué datos entran y qué sale
 
-### Fuentes (entradas)
+### Entradas
 
-| Fuente | Ruta | En memoria |
-|--------|---------|------------|
-| Entrevistas | `data/<batch>/interview_transcripts.json` | `list[dict]` (objetos JSON con metadata + `transcript`, opcional `product_areas_discussed`) |
-| Notas de sesion | `data/<batch>/session_notes.csv` | `pandas.DataFrame` (una fila por nota) |
-| Backlog | `data/<batch>/product_backlog.json` | `list[dict]` (features con `product_area`, `title`, `status`, `priority`, ...) |
+Todo vive en carpetas bajo `data/`. Cada carpeta de batch (por ejemplo `batch_1`, `batch_2`) debe traer tres cosas:
 
-Los batches son carpetas bajo `data/` (`batch_1`, `batch_2`). El sistema carga ambos batches, concatena entrevistas y backlog, y concatena las notas limpias.
+- **Entrevistas:** un archivo JSON con conversaciones y datos básicos de cada entrevista.
+- **Notas de sesión:** un CSV con lo que anotaron los investigadores durante o después de las sesiones.
+- **Backlog:** un JSON con features o iniciativas del producto (título, estado, prioridad, área, etc.).
 
-### Campos derivados
+El programa **descubre solo** las carpetas que traen esos tres archivos con el nombre esperado.
 
-- **Entrevistas:** cada item recibe `classified_areas: list[str]` — areas de producto normalizadas usadas para conteo y reportes.
-- **Notas:** despues de limpiar, cada fila recibe `classified_areas` de la misma forma.
-- **Taxonomia:** la union de todas las areas vistas en entrevistas y notas clasificadas, ordenada (`build_taxonomy`). La clasificación `unknown` se conserva para diagnostico pero se **excluye** de los reportes por area.
+### Qué se genera al final
 
-### Salidas
+Un solo archivo: **`product_intelligence_reports.json`**.
 
-- **`product_intelligence_reports.json`:** mapa `product_area -> report`, donde cada reporte incluye volumenes (entrevistas / notas / total), conteos de sentimiento desde notas, ejemplos de temas / pain points / feature requests (limitados a cinco strings cada uno), segmento de backlog (title / status / priority), y **gaps**.
+Ahí, por cada **área de producto** (facturación, reportes, login, etc.), tienes un resumen con:
 
-### Distribucion de codigo
-
-Las responsabilidades se separan en clases pequeñas dentro de `src/` para que el flujo sea facil de seguir sin agregar complejidad de despliegue:
-
-- **`ResearchBatchLoader`** — Para el proceso de los batch; mantiene rutas y parseo JSON/CSV en un solo lugar.
-- **`SessionNotesCleaner`** — Normaliza los datos (nombres de columnas, tipos en `note_type`, fechas, tags faltantes).
-- **`TaxonomyClassifier`** — Incluye listado de palabras para su clasificación
-- **`IntelligenceReportBuilder`** — Encargado del resultado final (clasificar filas / entrevistas) y en generar la data en un formato del JSON.
-- **`process_data.main()`** — Proceso principal encargado de procesar los datos.
-
-La clasificacion se centraliza en `taxonomy_classifier.py` y es consumida directamente por el constructor de reportes.
+- Cuánto se habló de esa área en **entrevistas** y en **notas**.
+- Cómo se reparte el **tono** (positivo, negativo, neutral, mixto) según lo que anotaron en las notas.
+- Algunos **temas**, **dolores** y **pedidos de funcionalidad** tomados de las notas (solo unos cuantos ejemplos por área).
+- Qué ítems del **backlog** caen en esa área.
+- **Gaps:** señales de investigación en esa área pero **sin** ítems de backlog asociados (una forma rápida de ver “ruido de usuario sin trabajo planificado”).
 
 ---
 
-## 2. Calidad de datos 
+## 2. Cómo está repartido el código (a grandes rasgos)
 
-### Notas tabulares (`session_notes.csv`)
+En la carpeta `src/` hay varias piezas pequeñas, cada una con un rol claro:
 
-- **Nombres de columnas:** se hace `strip` y lowercase para que el codigo sea sensible de mayusculas/minusculas.
-- **`note_type`:** se normaliza a lowercase; reemplazos explicitos para tipos y variantes comunes (`insigth` -> `insight`, `pain point` / `pain-point` -> `pain_point`) para que el agrupamiento en temas / pain points / feature requests sea estable.
-- **`created_at`:** se parsea con `errors="coerce"` para que strings invalidos queden como `NaT` en vez de romper el pipeline.
-- **`product_area_tag`:** los faltantes se rellenan con `unknown`, luego lowercase/strip para que "empty" y "Unknown" se comporten de forma consistente.
+- **Cargar batches:** lee los archivos de cada carpeta de batch.
+- **Limpiar notas:** arregla detalles típicos de datos “sucios” (mayúsculas, espacios, fechas raras, tipos de nota mal escritos).
+- **Clasificar por área:** decide a qué área de producto pertenece un texto o una etiqueta.
+- **Armar el reporte:** junta conteos, ejemplos y backlog por área.
+- **Proceso principal:** orquesta todo, guarda el JSON y puede correr en modo **completo** o **incremental** (más abajo).
 
-### Entrevistas 
+La idea es que sea **fácil de seguir** y de cambiar a futuro, sin montar una infraestructura enorme.
 
-- Cuando **`product_areas_discussed`** existe y no esta vacio, **confiamos en los tags del researcher** tras normalizacion.
-- Cuando falta o viene vacio, hacemos **fallback a reglas por keywords** sobre el `transcript`.
+---
 
-### Backlog y nombres de area
+## 3. Calidad de datos
 
-- Los strings de `product_area` pasan por el mismo **mapa de normalizacion / alias** que los tags de research, para alinear el backlog con las areas derivadas de investigacion cuando sea posible. Las etiquetas no reconocidas mapean a `unknown`.
+### Notas en CSV
 
-## 3. Enfoque de IA / ML
+La gente escribe distinto: a veces “Insight”, a veces “insigth”, a veces “pain point” con guiones o espacios.  
+El limpiador **unifica** eso para que al agrupar por tipo de nota no se rompa todo.
 
-### Lo que usamos hoy
+Las fechas mal escritas **no tumban** el proceso: si una fecha no se entiende, queda vacía y se sigue.
 
-**Matching deterministico por keyword / substring** sobre una taxonomia fija de producto (`TaxonomyClassifier.TAXONOMY`). Para cada area, hay una lista de keywords; si alguna keyword aparece como substring del texto normalizado, esa area se activa. Si no hay match, el artefacto se etiqueta como **`unknown`**.
+Si falta el tag de área en una nota, se marca como **desconocido** y luego el clasificador intenta sacar el área del **texto** de la nota.
 
-Esto **no** es un modelo entrenado y **no** es una llamada a LLM.
+### Entrevistas
 
-### Por que esta eleccion
+Si el investigador ya marcó en qué áreas se habló, **nos apoyamos en eso** (es rápido y respeta su criterio).
 
-- **Explicabilidad:** cada etiqueta se puede rastrear a una regla.
-- **Velocidad:** procesar batches con cientos de notas y decenas de entrevistas es practicamente instantaneo en una laptop.
+Si no viene marcado, el programa **busca palabras clave** en la transcripción para sugerir áreas. No “entiende” el lenguaje como una persona; solo detecta palabras que coinciden con listas que definimos.
 
-## 4. Limitaciones conocidas y siguientes pasos
+### Backlog
 
-### Limitaciones de producto / research
+Las áreas del backlog a veces vienen con nombres distintos para lo mismo.  
+Se aplican **reglas simples de nombres** (mayúsculas, guiones, sinónimos obvios) para que coincidan con las mismas áreas que usamos en investigación.
 
-- **Falsos positivos por substring:** por ejemplo, palabras cortas pueden aparecer dentro de palabras no relacionadas segun el vocabulario (mitigacion: limites de palabra o match).
-- **Ambiguedad y solapamiento:** "dashboard" aparece tanto en `reporting` como en `mobile` en la lista de keywords; en esa pasada gana la primera area que haga match segun el orden de iteracion (el enfoque multi-label se puede mejorar).
-- **Clasificación `unknown`:** un volumen alto de `unknown` indica taxonomia o reglas incompletas; hoy se muestra en el print de taxonomia unificada pero no se expande una seccion dedicada en el reporte.
+---
 
+## 4. “IA” en este proyecto
+
+### Lo que hacemos hoy
+
+En la práctica es un **clasificador por reglas**: listas de palabras asociadas a cada área de producto.  
+Si el texto contiene alguna de esas palabras, se considera que habla de esa área. Si no encaja en nada, va a **desconocido**.
+
+**No** entrenamos un modelo con datos históricos. **No** llamamos a un modelo grande de lenguaje (tipo ChatGPT). Es algo **transparente** y **simple**.
+
+### Por qué nos sirve para este ejercicio
+
+- Se puede **explicar** cómo se llegó a cada etiqueta.
+- Corre **rápido** en una laptop normal.
+- No depende de APIs externas ni de GPUs.
+
+Un paso natural “versión 2” sería: **mantener reglas** para lo obvio y usar algo más potente **solo** cuando el resultado sea “desconocido” o poco claro.
+
+---
+
+## 5. Procesamiento incremental (batch nuevo sin rehacer el viejo)
+
+Cómo lo resolvemos aquí, en palabras simples:
+
+1. Hay un archivo pequeño **`.pipeline_state.json`** en la raíz del repo que guarda **qué carpetas de batch ya se procesaron**.
+2. Si corres con **`--incremental`**, el programa **solo lee** los batches que **aún no** están en esa lista.
+3. Los resultados nuevos se **mezclan** con el `product_intelligence_reports.json` que ya existía (sumando conteos, juntando sentimientos, evitando duplicar lo mismo del backlog cuando se puede).
+4. Si corres con **`--all`**, se considera una corrida **completa**: se vuelven a procesar **todos** los batches que encuentre y se actualiza el estado con todos ellos.
+
+**Importante:** el modo incremental solo tiene sentido si **primero** ya generaste un reporte (por ejemplo con `--all`, o una primera corrida completa) y **después** agregas una carpeta nueva de batch. Si siempre corres “todo completo” sin `--incremental`, volverás a leer y reclasificar todos los batches en cada ejecución.
+
+Ejemplo de uso (desde la carpeta `src/`):
+
+```bash
+python process_data.py --all
+python process_data.py --incremental
+```
+
+---
+
+## 6. Limitaciones y qué mejoraría con más tiempo
+
+### Limitaciones reales
+
+- Las reglas por palabras pueden **equivocarse**: una palabra corta puede aparecer dentro de otra palabra sin relación.
+- Si una misma palabra clave sirve para dos áreas, el orden de las reglas **influye** en el resultado.
+- Mucho “desconocido” suele significar: **falta vocabulario** en las listas o el lenguaje del usuario no encaja en las categorías actuales.
+
+### Mejoras naturales
+
+- Mejorar las listas de palabras y usar límites de palabra completa donde haga falta.
+- Añadir una capa “inteligente” solo para los casos difíciles (por ejemplo LLM o modelo entrenado).
+- Más pruebas automáticas para no romper el formato del JSON al cambiar cosas.
+- Explicar mejor en pantalla qué batches se procesaron y cuáles se saltaron.
+
+---
 
 ## Resumen
 
-El pipeline prioriza **claridad y mantenibilidad**: clases pequeñas, normalizacion explicita y un clasificador por reglas acorde a la escala del ejercicio. La principal brecha frente a un sistema ideal de produccion es el **procesamiento incremental** y un **NLP mas rico**; ambos son extensiones directas una vez estabilizados los agregados base y la forma del reporte.
+El proyecto toma investigación dispersa (entrevistas, notas, backlog) y la **ordena por áreas de producto** con reglas claras. El reporte final ayuda a ver **volumen**, **tono**, **temas**, **dolores**, **pedidos**, **backlog** y **huecos**.
+
+También incluye un modo **incremental** para que los batches nuevos se integren **sin re-leer ni re-clasificar** los batches viejos, siempre que uses la bandera adecuada y mantengas el archivo de estado.

@@ -10,3 +10,7 @@ venv/
 .env
 __pycache__/
 *.py[cod]
+
+.pipeline_state.json
+product_intelligence_reports.json
+

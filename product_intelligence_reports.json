@@ -1,14 +1,15 @@
 {
   "authentication": {
-    "count_interviews": 11,
-    "count_notes": 41,
-    "total_mentions": 52,
+    "count_interviews": 13,
+    "count_notes": 55,
+    "total_mentions": 68,
     "sentiment_distribution": {
       "NaN": 15,
-      "negative": 7,
-      "mixed": 6,
-      "neutral": 6,
-      "positive": 7
+      "negative": 8,
+      "mixed": 11,
+      "neutral": 8,
+      "positive": 7,
+      "NaN": 6
     },
     "key_themes": [
       "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
@@ -23,6 +24,7 @@
     ],
     "feature_requests": [
       "## Feature Request\n- Request: Bulk automate API versioning workflows capability in API settings\n- Requester: P-101\n- Use Case: Team processes 200+ items daily; API versioning only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch automate API versioning workflows to API versioning",
+      "## Feature Request\n- Request: Bulk batch process items via data sync capability in connected apps\n- Requester: P-034\n- Use Case: Team processes 200+ items daily; data sync only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch batch process items via data sync to data sync",
       "## Feature Request\n- Request: Bulk batch process items via data sync capability in connected apps\n- Requester: P-034\n- Use Case: Team processes 200+ items daily; data sync only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch batch process items via data sync to data sync"
     ],
     "backlog_items": [],
@@ -31,19 +33,21 @@
     ]
   },
   "billing_payments": {
-    "count_interviews": 15,
-    "count_notes": 24,
-    "total_mentions": 39,
+    "count_interviews": 20,
+    "count_notes": 32,
+    "total_mentions": 52,
     "sentiment_distribution": {
       "neutral": 3,
       "NaN": 11,
-      "negative": 5,
-      "positive": 3,
-      "mixed": 2
+      "negative": 6,
+      "positive": 4,
+      "mixed": 3,
+      "NaN": 5
     },
     "key_themes": [
       "\"My old tool did this completely differently and I keep expecting it to work that way\" \u2014 re: invoice download. Mental model carryover from competitor is driving confusion in billing page.",
       "\"Why can't this just happen automatically?\" \u2014 participant on manually needing to share seat management output with stakeholders. Suggests seat management in payment section should shift to an automated model.",
+      "- trust deficit\n- P-089 double-checks seat management externally\n- others too\n- subscription area data not transparent\n- show calculation needed",
       "- trust deficit\n- P-089 double-checks seat management externally\n- others too\n- subscription area data not transparent\n- show calculation needed"
     ],
     "pain_points": [
@@ -66,15 +70,16 @@
     ]
   },
   "data_integrations": {
-    "count_interviews": 17,
-    "count_notes": 42,
-    "total_mentions": 59,
+    "count_interviews": 22,
+    "count_notes": 60,
+    "total_mentions": 82,
     "sentiment_distribution": {
       "NaN": 16,
-      "positive": 7,
-      "negative": 7,
-      "neutral": 6,
-      "mixed": 6
+      "positive": 10,
+      "negative": 8,
+      "neutral": 9,
+      "mixed": 11,
+      "NaN": 6
     },
     "key_themes": [
       "\"I don't trust these numbers so I always verify\" \u2014 P-110 on API versioning output in developer portal. This trust gap is a recurring theme that undermines the feature's value.",
@@ -103,15 +108,16 @@
     ]
   },
   "mobile": {
-    "count_interviews": 27,
-    "count_notes": 62,
-    "total_mentions": 89,
+    "count_interviews": 34,
+    "count_notes": 74,
+    "total_mentions": 108,
     "sentiment_distribution": {
       "positive": 6,
       "NaN": 27,
-      "mixed": 12,
-      "negative": 8,
-      "neutral": 9
+      "mixed": 16,
+      "negative": 10,
+      "neutral": 12,
+      "NaN": 3
     },
     "key_themes": [
       "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
@@ -176,27 +182,32 @@
         "priority": "p0"
       }
     ],
-    "gaps": []
+    "gaps": [
+      "No backlog items for mobile"
+    ]
   },
   "notifications": {
-    "count_interviews": 31,
-    "count_notes": 35,
-    "total_mentions": 66,
+    "count_interviews": 37,
+    "count_notes": 42,
+    "total_mentions": 79,
     "sentiment_distribution": {
       "NaN": 14,
       "neutral": 2,
-      "negative": 5,
+      "negative": 6,
       "positive": 4,
-      "mixed": 10
+      "mixed": 12,
+      "NaN": 4
     },
     "key_themes": [
       "\"The problem isn't this screen, it's that I have to come here at all\" \u2014 participant on alerts section. Insight that the workflow itself is the issue, not just the escalation rules UI.",
+      "I think the real insight from today's session isn't about mute settings specifically but about the entire notification settings workflow. When P-081 tried to onboard team members to mute settings, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync.",
       "I think the real insight from today's session isn't about mute settings specifically but about the entire notification settings workflow. When P-081 tried to onboard team members to mute settings, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync."
     ],
     "pain_points": [
       "## Pain Point\n- Issue: notification settings doesn't remember user preferences for notification preferences\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure notification preferences settings each time before they can export data using notification preferences\n- Suggested Fix: Persist notification preferences preferences per user across sessions",
       "Every single participant this week has complained about alert rules in notification center. It's the single most consistent pain point in the entire study. The issue is always the same: they need to configure alert rules for their use case but the feature requires too much context-switching between screens. One participant had 4 tabs of our product open simultaneously just to complete this one task. We need to consolidate this into a single view. @aisha",
       "\"I can't believe I have to do this every single day\" \u2014 on the 12-click process to export data using in-app notifications via in-app notifications in notification settings. This is our #1 daily-use pain point.",
+      "## Pain Point\n- Issue: No way to undo after completing load push notifications results at scale in mobile app\n- Severity: High \u2014 data loss risk\n- Frequency: Occasional but high-impact when it occurs\n- User Impact: P-??? described losing 2 hours of work due to accidental overwrite in push notifications\n- Suggested Fix: Implement undo/version history for push notifications operations",
       "## Pain Point\n- Issue: No way to undo after completing load push notifications results at scale in mobile app\n- Severity: High \u2014 data loss risk\n- Frequency: Occasional but high-impact when it occurs\n- User Impact: P-??? described losing 2 hours of work due to accidental overwrite in push notifications\n- Suggested Fix: Implement undo/version history for push notifications operations"
     ],
     "feature_requests": [
@@ -258,18 +269,21 @@
         "priority": "p1"
       }
     ],
-    "gaps": []
+    "gaps": [
+      "No backlog items for notifications"
+    ]
   },
   "reporting": {
-    "count_interviews": 25,
-    "count_notes": 55,
-    "total_mentions": 80,
+    "count_interviews": 31,
+    "count_notes": 69,
+    "total_mentions": 100,
     "sentiment_distribution": {
       "positive": 6,
       "NaN": 21,
-      "mixed": 11,
-      "negative": 7,
-      "neutral": 10
+      "mixed": 16,
+      "negative": 8,
+      "neutral": 13,
+      "NaN": 5
     },
     "key_themes": [
       "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
@@ -334,18 +348,21 @@
         "priority": "p2"
       }
     ],
-    "gaps": []
+    "gaps": [
+      "No backlog items for reporting"
+    ]
   },
   "search": {
-    "count_interviews": 17,
-    "count_notes": 30,
-    "total_mentions": 47,
+    "count_interviews": 20,
+    "count_notes": 37,
+    "total_mentions": 57,
     "sentiment_distribution": {
-      "neutral": 5,
+      "neutral": 6,
       "NaN": 11,
-      "positive": 7,
+      "positive": 8,
       "mixed": 3,
-      "negative": 4
+      "negative": 5,
+      "NaN": 4
     },
     "key_themes": [
       "mental model mismatch on faceted search placement",
@@ -427,15 +444,16 @@
     "gaps": []
   },
   "user_management": {
-    "count_interviews": 32,
-    "count_notes": 108,
-    "total_mentions": 140,
+    "count_interviews": 40,
+    "count_notes": 134,
+    "total_mentions": 174,
     "sentiment_distribution": {
-      "mixed": 18,
+      "mixed": 27,
       "NaN": 42,
-      "positive": 19,
-      "negative": 16,
-      "neutral": 13
+      "positive": 21,
+      "negative": 19,
+      "neutral": 14,
+      "NaN": 11
     },
     "key_themes": [
       "- power users skip bulk search\n- build own workarounds\n- global search too slow for bulk use bulk search for their daily workflow\n- perf issue more than UX issue\n- fix perf first (necesitamos investigar m\u00e1s)",

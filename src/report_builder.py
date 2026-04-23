@@ -102,3 +102,45 @@ class IntelligenceReportBuilder:
             reports[area] = report
 
         return reports
+
+    @staticmethod
+    def merge_reports(existing_reports, new_reports):
+        """Fusiona reportes existentes con los de batches nuevos."""
+        merged = dict(existing_reports or {})
+
+        for area, new_report in (new_reports or {}).items():
+            if area not in merged:
+                merged[area] = new_report
+                continue
+
+            current = merged[area]
+
+            merged_sentiment = dict(current.get("sentiment_distribution", {}))
+            for sentiment, count in new_report.get("sentiment_distribution", {}).items():
+                merged_sentiment[sentiment] = merged_sentiment.get(sentiment, 0) + count
+
+            # Evitar duplicar backlog_items por mismo titulo/status/priority.
+            backlog_seen = {
+                (item.get("title"), item.get("status"), item.get("priority"))
+                for item in current.get("backlog_items", [])
+            }
+            merged_backlog = list(current.get("backlog_items", []))
+            for item in new_report.get("backlog_items", []):
+                key = (item.get("title"), item.get("status"), item.get("priority"))
+                if key not in backlog_seen:
+                    merged_backlog.append(item)
+                    backlog_seen.add(key)
+
+            merged[area] = {
+                "count_interviews": current.get("count_interviews", 0) + new_report.get("count_interviews", 0),
+                "count_notes": current.get("count_notes", 0) + new_report.get("count_notes", 0),
+                "total_mentions": current.get("total_mentions", 0) + new_report.get("total_mentions", 0),
+                "sentiment_distribution": merged_sentiment,
+                "key_themes": (current.get("key_themes", []) + new_report.get("key_themes", []))[:5],
+                "pain_points": (current.get("pain_points", []) + new_report.get("pain_points", []))[:5],
+                "feature_requests": (current.get("feature_requests", []) + new_report.get("feature_requests", []))[:5],
+                "backlog_items": merged_backlog,
+                "gaps": list(dict.fromkeys(current.get("gaps", []) + new_report.get("gaps", []))),
+            }
+
+        return merged
