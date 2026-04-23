@@ -1,0 +1,520 @@
+{
+  "authentication": {
+    "count_interviews": 11,
+    "count_notes": 41,
+    "total_mentions": 52,
+    "sentiment_distribution": {
+      "NaN": 15,
+      "negative": 7,
+      "mixed": 6,
+      "neutral": 6,
+      "positive": 7
+    },
+    "key_themes": [
+      "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
+      "Connecting dots across P-???'s session and two from last week \u2014 the trust issue with search suggestions in search bar is bigger than I initially thought. Users aren't just confused about where to find it, they actively doubt the output accuracy. Two participants mentioned checking results against external tools before sharing with stakeholders. If we can't address the trust gap, feature improvements won't matter.",
+      "Connecting dots across PART-093's session and two from last week \u2014 the trust issue with team grouping in user settings is bigger than I initially thought. Users aren't just confused about where to find it, they actively doubt the output accuracy. Two participants mentioned checking results against external tools before sharing with stakeholders. If we can't address the trust gap, feature improvements won't matter.",
+      "I think the real insight from today's session isn't about drill-down charts specifically but about the entire home screen workflow. When P-044 tried to integrate drill-down charts into their process, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync. \u2014 see JIRA-2302",
+      "I think the real insight from today's session isn't about gesture controls specifically but about the entire responsive interface workflow. When P-??? tried to use gesture controls for their daily workflow, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync."
+    ],
+    "pain_points": [
+      "## Pain Point\n- Issue: billing page doesn't remember user preferences for billing history\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure billing history settings each time before they can recover from a billing history error\n- Suggested Fix: Persist billing history preferences per user across sessions",
+      "## Pain Point\n- Issue: dashboard area doesn't remember user preferences for data refresh\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure data refresh settings each time before they can find data refresh in the interface\n- Suggested Fix: Persist data refresh preferences per user across sessions"
+    ],
+    "feature_requests": [
+      "## Feature Request\n- Request: Bulk automate API versioning workflows capability in API settings\n- Requester: P-101\n- Use Case: Team processes 200+ items daily; API versioning only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch automate API versioning workflows to API versioning",
+      "## Feature Request\n- Request: Bulk batch process items via data sync capability in connected apps\n- Requester: P-034\n- Use Case: Team processes 200+ items daily; data sync only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch batch process items via data sync to data sync"
+    ],
+    "backlog_items": [],
+    "gaps": [
+      "No backlog items for authentication"
+    ]
+  },
+  "billing_payments": {
+    "count_interviews": 15,
+    "count_notes": 24,
+    "total_mentions": 39,
+    "sentiment_distribution": {
+      "neutral": 3,
+      "NaN": 11,
+      "negative": 5,
+      "positive": 3,
+      "mixed": 2
+    },
+    "key_themes": [
+      "\"My old tool did this completely differently and I keep expecting it to work that way\" \u2014 re: invoice download. Mental model carryover from competitor is driving confusion in billing page.",
+      "\"Why can't this just happen automatically?\" \u2014 participant on manually needing to share seat management output with stakeholders. Suggests seat management in payment section should shift to an automated model.",
+      "- trust deficit\n- P-089 double-checks seat management externally\n- others too\n- subscription area data not transparent\n- show calculation needed"
+    ],
+    "pain_points": [
+      "\"I can't believe I have to do this every single day\" \u2014 on the 12-click process to configure payment method for their use case via payment method in payment section. This is our #1 daily-use pain point.",
+      "## Pain Point\n- Issue: billing page doesn't remember user preferences for billing history\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure billing history settings each time before they can recover from a billing history error\n- Suggested Fix: Persist billing history preferences per user across sessions",
+      "## Pain Point\n- Issue: Error messages when attempting to find usage dashboard in the interface are unhelpful \u2014 just says 'Something went wrong'\n- Severity: Critical \u2014 users cannot self-recover\n- Frequency: Occurs when usage dashboard input exceeds undocumented limits in subscription area\n- User Impact: Users contact support or abandon the task entirely\n- Suggested Fix: Add specific error messages with recovery steps for usage dashboard",
+      "billing history takes way too many clicks",
+      "## Pain Point\n- Issue: No way to undo after completing load plan upgrade results at scale in account billing\n- Severity: High \u2014 data loss risk\n- Frequency: Occasional but high-impact when it occurs\n- User Impact: P-076 described losing 2 hours of work due to accidental overwrite in plan upgrade\n- Suggested Fix: Implement undo/version history for plan upgrade operations"
+    ],
+    "feature_requests": [
+      "- API for invoice download\n- P-099 wants to automate batch process items via invoice download\n- engineering team would build scripts\n- enterprise accounts asking too\n- REST endpoints needed",
+      "## Feature Request\n- Request: Keyboard shortcuts for proration settings in billing page\n- Requester: P-112\n- Use Case: Power users perform this batch process items via proration settings 20+ times per day\n- Priority: Medium \u2014 would significantly improve efficiency for heavy users\n- Similar Requests: @Maria Santos documented similar feedback\n- Suggested Implementation: Cmd/Ctrl + K style command palette with proration settings actions",
+      "\"If I could do this in bulk I'd save an hour every day\" \u2014 P-012 on seat management supporting only individual connect seat management to external tools in subscription area. Strong request, heard from 3+ participants.",
+      "\"I set this up the exact same way every single Monday. Let me save it.\" \u2014 re: payment method presets in subscription area. Participant sketched out desired UI on a sticky note.",
+      "Esto es un pain point importante \u2014 P-060 needs real-time collaboration on billing history in payment section. Currently their team takes turns and uses a spreadsheet to track who's working on what to avoid conflicts when they share billing history configurations with team. They explicitly compared it to Google Docs and said 'if this worked like that, it would save us hours of coordination.' Given how many teams we're seeing with this pattern, I think collaborative editing should be on the roadmap."
+    ],
+    "backlog_items": [],
+    "gaps": [
+      "No backlog items for billing_payments"
+    ]
+  },
+  "data_integrations": {
+    "count_interviews": 17,
+    "count_notes": 42,
+    "total_mentions": 59,
+    "sentiment_distribution": {
+      "NaN": 16,
+      "positive": 7,
+      "negative": 7,
+      "neutral": 6,
+      "mixed": 6
+    },
+    "key_themes": [
+      "\"I don't trust these numbers so I always verify\" \u2014 P-110 on API versioning output in developer portal. This trust gap is a recurring theme that undermines the feature's value.",
+      "I think the real insight from today's session isn't about drill-down charts specifically but about the entire home screen workflow. When P-044 tried to integrate drill-down charts into their process, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync. \u2014 see JIRA-2302",
+      "I think the real insight from today's session isn't about gesture controls specifically but about the entire responsive interface workflow. When P-??? tried to use gesture controls for their daily workflow, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync.",
+      "Connecting dots across PART-061's session and two from last week \u2014 the trust issue with webhook setup in integrations hub is bigger than I initially thought. Users aren't just confused about where to find it, they actively doubt the output accuracy. Two participants mentioned checking results against external tools before sharing with stakeholders. If we can't address the trust gap, feature improvements won't matter.",
+      "I think the real insight from today's session isn't about dashboard templates specifically but about the entire main dashboard workflow. When P-013 tried to integrate dashboard templates into their process, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync."
+    ],
+    "pain_points": [
+      "\"My whole team just uses spreadsheets instead because this is too slow\" \u2014 on sandbox environment performance in API settings. Loading times measured at 40+ seconds.",
+      "\"I'm the only person who can do this because nobody else can get access\" \u2014 P-016 on integrations hub permissions blocking team from using data sync. Major bottleneck.",
+      "Major pain point emerged around data refresh in home screen. P-119 tried to export data using data refresh and hit an error that just said 'Operation failed' with no details. They tried three more times with slightly different inputs before giving up and filing a support ticket. When I looked at the logs later, the issue was a file size limit that's nowhere in the UI. We're basically setting users up to fail and then giving them no way to understand why.",
+      "mobile integrations hub completely unusable",
+      "perms model broken, team can't access Zapier integration \u2014 cc JIRA-7135"
+    ],
+    "feature_requests": [
+      "## Feature Request\n- Request: Integration between user settings SSO provisioning and external tools\n- Requester: P-013\n- Use Case: Team uses Slack/Jira/Notion alongside our tool; need SSO provisioning data to flow between them when they access SSO provisioning programmatically\n- Priority: High \u2014 ecosystem integration is a decision factor for renewals\n- Similar Requests: Top request in last NPS survey\n- Suggested Implementation: Webhook-based or native integration for SSO provisioning events",
+      "## Feature Request\n- Request: Bulk automate API versioning workflows capability in API settings\n- Requester: P-101\n- Use Case: Team processes 200+ items daily; API versioning only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch automate API versioning workflows to API versioning",
+      "- API for invoice download\n- P-099 wants to automate batch process items via invoice download\n- engineering team would build scripts\n- enterprise accounts asking too\n- REST endpoints needed",
+      "\"I set this up the exact same way every single Monday. Let me save it.\" \u2014 re: data sync presets in integration settings. Participant sketched out desired UI on a sticky note.",
+      "keyboard shortcuts for integrations hub"
+    ],
+    "backlog_items": [],
+    "gaps": [
+      "No backlog items for data_integrations"
+    ]
+  },
+  "mobile": {
+    "count_interviews": 27,
+    "count_notes": 62,
+    "total_mentions": 89,
+    "sentiment_distribution": {
+      "positive": 6,
+      "NaN": 27,
+      "mixed": 12,
+      "negative": 8,
+      "neutral": 9
+    },
+    "key_themes": [
+      "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
+      "\"Why can't this just happen automatically?\" \u2014 participant on manually needing to share seat management output with stakeholders. Suggests seat management in payment section should shift to an automated model.",
+      "I'm starting to see a pattern here that connects to what @James Chen found last sprint \u2014 users who need to use field mapping for their daily workflow are consistently hitting the same wall in data upload section. It's not just a usability issue with field mapping, it's a fundamental mental model gap. They think of this as a settings-level config but we've placed it in the workflow layer. I think we need to have a broader conversation about where configuration vs. execution boundaries should be.",
+      "## Insight\n- Pattern: New users complete understand data refresh results faster than experienced users in dashboard area\n- Evidence: Onboarding cohort averaged 45s vs returning users at 2min+\n- Root Cause: New users follow the guided flow; experienced users try shortcuts that don't exist for data refresh\n- Implication: Adding keyboard shortcuts or quick-access panel would help power users",
+      "discoverability broken for mobile dashboard"
+    ],
+    "pain_points": [
+      "main dashboard perf terrible at scale",
+      "## Pain Point\n- Issue: Mobile experience for bulk search in search interface is essentially broken\n- Severity: High for mobile-reliant users\n- Frequency: Any mobile access attempt\n- User Impact: P-032 cannot export data using bulk search when away from desktop\n- Suggested Fix: Responsive redesign of bulk search or dedicated mobile flow",
+      "\"I just lost everything. Again.\" \u2014 P-073 after accidentally navigating away from main dashboard mid-configure widget customization for their use case. No autosave for widget customization. They were visibly upset.",
+      "## Pain Point\n- Issue: Error messages when attempting to find usage dashboard in the interface are unhelpful \u2014 just says 'Something went wrong'\n- Severity: Critical \u2014 users cannot self-recover\n- Frequency: Occurs when usage dashboard input exceeds undocumented limits in subscription area\n- User Impact: Users contact support or abandon the task entirely\n- Suggested Fix: Add specific error messages with recovery steps for usage dashboard",
+      "- mobile navigation loads 47sec\n- mobile view unusable at scale\n- usr goes to get coffee while waiting\n- perf regression?\n- blocks daily complete the mobile navigation process"
+    ],
+    "feature_requests": [
+      "P-??? asked for something that I think could be a game-changer \u2014 bulk share field mapping configurations with team in import wizard. Right now field mapping only works one at a time and their team processes 200+ items daily. They described this elaborate workaround involving CSV exports and reimports that takes over an hour. A native batch operation would probably save their team 5+ hours per week. I've heard variations of this from at least three other participants now.",
+      "\"If this worked like Google Docs where my whole team could be in here at once, that would be incredible\" \u2014 on collaborative customize mobile dashboard to fit their needs via mobile dashboard in mobile section.",
+      "- keyboard shortcuts for push notifications\n- power user does batch process items via push notifications 20x/day\n- mouse too slow\n- command palette approach?\n- competitor has this @team",
+      "The participant asked if we have an API for real-time updates because they want to automate the customize real-time updates to fit their needs process in main dashboard. They're an engineer by background and said their team has already built scripts for other tools and would 'absolutely build automation' if endpoints were available. This aligns with what I'm hearing from enterprise accounts \u2014 programmatic access is becoming table stakes.",
+      "- keyboard shortcuts for email alerts\n- power user does customize email alerts to fit their needs 20x/day\n- mouse too slow\n- command palette approach?\n- competitor has this"
+    ],
+    "backlog_items": [
+      {
+        "title": "Biometric login with Face ID and fingerprint",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Background sync and conflict resolution",
+        "status": "planned",
+        "priority": "p2"
+      },
+      {
+        "title": "Tablet-optimized split-view layout",
+        "status": "planned",
+        "priority": "p3"
+      },
+      {
+        "title": "Mobile dashboard with responsive widgets",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Mobile data entry forms",
+        "status": "planned",
+        "priority": "p1"
+      },
+      {
+        "title": "Offline mode with local data cache",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Push notification deep-linking",
+        "status": "shipped",
+        "priority": "p2"
+      },
+      {
+        "title": "Mobile-optimized report viewer",
+        "status": "shipped",
+        "priority": "p0"
+      }
+    ],
+    "gaps": []
+  },
+  "notifications": {
+    "count_interviews": 31,
+    "count_notes": 35,
+    "total_mentions": 66,
+    "sentiment_distribution": {
+      "NaN": 14,
+      "neutral": 2,
+      "negative": 5,
+      "positive": 4,
+      "mixed": 10
+    },
+    "key_themes": [
+      "\"The problem isn't this screen, it's that I have to come here at all\" \u2014 participant on alerts section. Insight that the workflow itself is the issue, not just the escalation rules UI.",
+      "I think the real insight from today's session isn't about mute settings specifically but about the entire notification settings workflow. When P-081 tried to onboard team members to mute settings, they revealed that their actual goal was three steps beyond what our feature supports. We're solving a sub-problem and users have to manually bridge the gap. This came through really clearly and I want to present it at the next product sync."
+    ],
+    "pain_points": [
+      "## Pain Point\n- Issue: notification settings doesn't remember user preferences for notification preferences\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure notification preferences settings each time before they can export data using notification preferences\n- Suggested Fix: Persist notification preferences preferences per user across sessions",
+      "Every single participant this week has complained about alert rules in notification center. It's the single most consistent pain point in the entire study. The issue is always the same: they need to configure alert rules for their use case but the feature requires too much context-switching between screens. One participant had 4 tabs of our product open simultaneously just to complete this one task. We need to consolidate this into a single view. @aisha",
+      "\"I can't believe I have to do this every single day\" \u2014 on the 12-click process to export data using in-app notifications via in-app notifications in notification settings. This is our #1 daily-use pain point.",
+      "## Pain Point\n- Issue: No way to undo after completing load push notifications results at scale in mobile app\n- Severity: High \u2014 data loss risk\n- Frequency: Occasional but high-impact when it occurs\n- User Impact: P-??? described losing 2 hours of work due to accidental overwrite in push notifications\n- Suggested Fix: Implement undo/version history for push notifications operations"
+    ],
+    "feature_requests": [
+      "## Feature Request\n- Request: Integration between user settings SSO provisioning and external tools\n- Requester: P-013\n- Use Case: Team uses Slack/Jira/Notion alongside our tool; need SSO provisioning data to flow between them when they access SSO provisioning programmatically\n- Priority: High \u2014 ecosystem integration is a decision factor for renewals\n- Similar Requests: Top request in last NPS survey\n- Suggested Implementation: Webhook-based or native integration for SSO provisioning events",
+      "- keyboard shortcuts for push notifications\n- power user does batch process items via push notifications 20x/day\n- mouse too slow\n- command palette approach?\n- competitor has this @team",
+      "- keyboard shortcuts for email alerts\n- power user does customize email alerts to fit their needs 20x/day\n- mouse too slow\n- command palette approach?\n- competitor has this",
+      "overview page needs Slack integration",
+      "## Feature Request\n- Request: Real-time collaboration on escalation rules in notification settings\n- Requester: P-074\n- Use Case: Multiple team members need to access escalation rules programmatically simultaneously without conflicts\n- Priority: Medium-High \u2014 current workaround is screen-sharing\n- Similar Requests: Enterprise customers specifically requesting this\n- Suggested Implementation: Google Docs-style concurrent editing for escalation rules \u2014 see JIRA-9466 (necesitamos investigar m\u00e1s)"
+    ],
+    "backlog_items": [
+      {
+        "title": "Mobile push notifications",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Daily and weekly digest emails",
+        "status": "deprecated",
+        "priority": "p2"
+      },
+      {
+        "title": "Unified notification center with inbox",
+        "status": "shipped",
+        "priority": "p0"
+      },
+      {
+        "title": "Webhook forwarding for external systems",
+        "status": "shipped",
+        "priority": "p2"
+      },
+      {
+        "title": "SMS alert delivery for critical events",
+        "status": "deprecated",
+        "priority": "p2"
+      },
+      {
+        "title": "Slack channel routing for alert categories",
+        "status": "shipped",
+        "priority": "p2"
+      },
+      {
+        "title": "Notification history and delivery log",
+        "status": "deprecated",
+        "priority": "p3"
+      },
+      {
+        "title": "Notification templates with variable substitution",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Do-not-disturb and quiet hours",
+        "status": "in_progress",
+        "priority": "p3"
+      },
+      {
+        "title": "Custom alert rules with threshold conditions",
+        "status": "in_progress",
+        "priority": "p1"
+      }
+    ],
+    "gaps": []
+  },
+  "reporting": {
+    "count_interviews": 25,
+    "count_notes": 55,
+    "total_mentions": 80,
+    "sentiment_distribution": {
+      "positive": 6,
+      "NaN": 21,
+      "mixed": 11,
+      "negative": 7,
+      "neutral": 10
+    },
+    "key_themes": [
+      "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
+      "mental model mismatch on report templates placement",
+      "## Insight\n- Pattern: New users complete understand data refresh results faster than experienced users in dashboard area\n- Evidence: Onboarding cohort averaged 45s vs returning users at 2min+\n- Root Cause: New users follow the guided flow; experienced users try shortcuts that don't exist for data refresh\n- Implication: Adding keyboard shortcuts or quick-access panel would help power users",
+      "discoverability broken for mobile dashboard",
+      "trust gap: users verify chart builder externally (esto es un pain point importante)"
+    ],
+    "pain_points": [
+      "main dashboard perf terrible at scale",
+      "## Pain Point\n- Issue: Mobile experience for bulk search in search interface is essentially broken\n- Severity: High for mobile-reliant users\n- Frequency: Any mobile access attempt\n- User Impact: P-032 cannot export data using bulk search when away from desktop\n- Suggested Fix: Responsive redesign of bulk search or dedicated mobile flow",
+      "\"I just lost everything. Again.\" \u2014 P-073 after accidentally navigating away from main dashboard mid-configure widget customization for their use case. No autosave for widget customization. They were visibly upset.",
+      "Major pain point emerged around data refresh in home screen. P-119 tried to export data using data refresh and hit an error that just said 'Operation failed' with no details. They tried three more times with slightly different inputs before giving up and filing a support ticket. When I looked at the logs later, the issue was a file size limit that's nowhere in the UI. We're basically setting users up to fail and then giving them no way to understand why.",
+      "## Pain Point\n- Issue: Error messages when attempting to find usage dashboard in the interface are unhelpful \u2014 just says 'Something went wrong'\n- Severity: Critical \u2014 users cannot self-recover\n- Frequency: Occurs when usage dashboard input exceeds undocumented limits in subscription area\n- User Impact: Users contact support or abandon the task entirely\n- Suggested Fix: Add specific error messages with recovery steps for usage dashboard"
+    ],
+    "feature_requests": [
+      "P-??? asked for something that I think could be a game-changer \u2014 bulk share field mapping configurations with team in import wizard. Right now field mapping only works one at a time and their team processes 200+ items daily. They described this elaborate workaround involving CSV exports and reimports that takes over an hour. A native batch operation would probably save their team 5+ hours per week. I've heard variations of this from at least three other participants now.",
+      "\"If this worked like Google Docs where my whole team could be in here at once, that would be incredible\" \u2014 on collaborative customize mobile dashboard to fit their needs via mobile dashboard in mobile section.",
+      "The participant asked if we have an API for real-time updates because they want to automate the customize real-time updates to fit their needs process in main dashboard. They're an engineer by background and said their team has already built scripts for other tools and would 'absolutely build automation' if endpoints were available. This aligns with what I'm hearing from enterprise accounts \u2014 programmatic access is becoming table stakes.",
+      "- realtime collab on CSV export\n- team takes turns in reports section\n- spreadsheet to track who's editing\n- wants Google Docs-style\n- see JIRA-{num}",
+      "\"If this worked like Google Docs where my whole team could be in here at once, that would be incredible\" \u2014 on collaborative connect drill-down charts to external tools via drill-down charts in main dashboard."
+    ],
+    "backlog_items": [
+      {
+        "title": "Calculated fields and custom metrics",
+        "status": "planned",
+        "priority": "p2"
+      },
+      {
+        "title": "Pivot table support in reports",
+        "status": "shipped",
+        "priority": "p2"
+      },
+      {
+        "title": "PDF and CSV export for all report types",
+        "status": "shipped",
+        "priority": "p0"
+      },
+      {
+        "title": "Expanded chart library with 20+ visualization types",
+        "status": "deprecated",
+        "priority": "p2"
+      },
+      {
+        "title": "Data drill-down from summary to row-level detail",
+        "status": "in_progress",
+        "priority": "p0"
+      },
+      {
+        "title": "Report sharing with granular permissions",
+        "status": "shipped",
+        "priority": "p3"
+      },
+      {
+        "title": "Scheduled report delivery via email",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Cross-workspace report aggregation",
+        "status": "shipped",
+        "priority": "p2"
+      }
+    ],
+    "gaps": []
+  },
+  "search": {
+    "count_interviews": 17,
+    "count_notes": 30,
+    "total_mentions": 47,
+    "sentiment_distribution": {
+      "neutral": 5,
+      "NaN": 11,
+      "positive": 7,
+      "mixed": 3,
+      "negative": 4
+    },
+    "key_themes": [
+      "mental model mismatch on faceted search placement",
+      "advanced filters should be automatic, not manual",
+      "- power users skip bulk search\n- build own workarounds\n- global search too slow for bulk use bulk search for their daily workflow\n- perf issue more than UX issue\n- fix perf first (necesitamos investigar m\u00e1s)",
+      "- recurring theme: saved searches should be automatic\n- manual onboard team members to saved searches seen as burden\n- global search paradigm wrong\n- batch/auto > manual/on-demand\n- 3 participants independently said this \u2014 related: TASK-4454",
+      "faceted search should be automatic, not manual"
+    ],
+    "pain_points": [
+      "## Pain Point\n- Issue: Mobile experience for bulk search in search interface is essentially broken\n- Severity: High for mobile-reliant users\n- Frequency: Any mobile access attempt\n- User Impact: P-032 cannot export data using bulk search when away from desktop\n- Suggested Fix: Responsive redesign of bulk search or dedicated mobile flow",
+      "- error msgs in find section unhelpful\n- 'something went wrong' - that's it\n- P-006 filed support ticket\n- hidden file limit on faceted search\n- critical fix needed",
+      "- saved searches loads 47sec\n- global search unusable at scale\n- usr goes to get coffee while waiting\n- perf regression?\n- blocks daily complete the saved searches process",
+      "perms model broken, team can't access faceted search (el flujo de trabajo es complicado)"
+    ],
+    "feature_requests": [
+      "This came up organically \u2014 P-??? was trying to access saved searches programmatically and said 'I wish I could just save this setup and reuse it.' They configure saved searches in global search the same way every Monday morning and it takes them 10 minutes each time. Saved presets or templates seem like low-hanging fruit here. They even sketched out what they'd want on a sticky note \u2014 basically a dropdown at the top with named configurations.",
+      "wants bulk connect search suggestions to external tools for search suggestions",
+      "\"If this worked like Google Docs where my whole team could be in here at once, that would be incredible\" \u2014 on collaborative customize search history to fit their needs via search history in global search.",
+      "saved presets for regex search config",
+      "## Feature Request\n- Request: Real-time collaboration on regex search in find section\n- Requester: P-076\n- Use Case: Multiple team members need to automate regex search workflows simultaneously without conflicts\n- Priority: Medium-High \u2014 current workaround is screen-sharing\n- Similar Requests: Enterprise customers specifically requesting this\n- Suggested Implementation: Google Docs-style concurrent editing for regex search"
+    ],
+    "backlog_items": [
+      {
+        "title": "Fuzzy matching and typo tolerance",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Faceted search with dynamic filter counts",
+        "status": "in_progress",
+        "priority": "p1"
+      },
+      {
+        "title": "Search REST API for external consumers",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Search result permissions and access filtering",
+        "status": "deprecated",
+        "priority": "p1"
+      },
+      {
+        "title": "File and attachment content search",
+        "status": "in_progress",
+        "priority": "p1"
+      },
+      {
+        "title": "Advanced search operators and query syntax",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Typeahead suggestions with recent history",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Full-text search across all entity types",
+        "status": "shipped",
+        "priority": "p0"
+      },
+      {
+        "title": "Search analytics and query performance dashboard",
+        "status": "planned",
+        "priority": "p3"
+      },
+      {
+        "title": "Typeahead suggestions with recent history",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Search analytics and query performance dashboard",
+        "status": "planned",
+        "priority": "p3"
+      }
+    ],
+    "gaps": []
+  },
+  "user_management": {
+    "count_interviews": 32,
+    "count_notes": 108,
+    "total_mentions": 140,
+    "sentiment_distribution": {
+      "mixed": 18,
+      "NaN": 42,
+      "positive": 19,
+      "negative": 16,
+      "neutral": 13
+    },
+    "key_themes": [
+      "- power users skip bulk search\n- build own workarounds\n- global search too slow for bulk use bulk search for their daily workflow\n- perf issue more than UX issue\n- fix perf first (necesitamos investigar m\u00e1s)",
+      "trust gap: users verify webhook management externally",
+      "- recurring theme: saved searches should be automatic\n- manual onboard team members to saved searches seen as burden\n- global search paradigm wrong\n- batch/auto > manual/on-demand\n- 3 participants independently said this \u2014 related: TASK-4454",
+      "After five sessions this week I'm noticing that the participants who struggle most with CSV export are actually our most engaged users. They're trying to share CSV export output with stakeholders in ways we didn't anticipate, pushing report builder beyond its designed scope. The less engaged users don't hit these issues because they stick to the happy path. This suggests our product is growing into a power-user tool but the UX hasn't kept up.",
+      "\"I don't trust these numbers so I always verify\" \u2014 P-059 on access audit log output in user settings. This trust gap is a recurring theme that undermines the feature's value."
+    ],
+    "pain_points": [
+      "## Pain Point\n- Issue: Mobile experience for bulk search in search interface is essentially broken\n- Severity: High for mobile-reliant users\n- Frequency: Any mobile access attempt\n- User Impact: P-032 cannot export data using bulk search when away from desktop\n- Suggested Fix: Responsive redesign of bulk search or dedicated mobile flow",
+      "## Pain Point\n- Issue: billing page doesn't remember user preferences for billing history\n- Severity: Medium \u2014 annoying repetitive friction\n- Frequency: Every login / session start\n- User Impact: Users reconfigure billing history settings each time before they can recover from a billing history error\n- Suggested Fix: Persist billing history preferences per user across sessions",
+      "\"My whole team just uses spreadsheets instead because this is too slow\" \u2014 on sandbox environment performance in API settings. Loading times measured at 40+ seconds.",
+      "\"I'm the only person who can do this because nobody else can get access\" \u2014 P-016 on integrations hub permissions blocking team from using data sync. Major bottleneck.",
+      "Major pain point emerged around data refresh in home screen. P-119 tried to export data using data refresh and hit an error that just said 'Operation failed' with no details. They tried three more times with slightly different inputs before giving up and filing a support ticket. When I looked at the logs later, the issue was a file size limit that's nowhere in the UI. We're basically setting users up to fail and then giving them no way to understand why."
+    ],
+    "feature_requests": [
+      "## Feature Request\n- Request: Integration between user settings SSO provisioning and external tools\n- Requester: P-013\n- Use Case: Team uses Slack/Jira/Notion alongside our tool; need SSO provisioning data to flow between them when they access SSO provisioning programmatically\n- Priority: High \u2014 ecosystem integration is a decision factor for renewals\n- Similar Requests: Top request in last NPS survey\n- Suggested Implementation: Webhook-based or native integration for SSO provisioning events",
+      "P-??? asked for something that I think could be a game-changer \u2014 bulk share field mapping configurations with team in import wizard. Right now field mapping only works one at a time and their team processes 200+ items daily. They described this elaborate workaround involving CSV exports and reimports that takes over an hour. A native batch operation would probably save their team 5+ hours per week. I've heard variations of this from at least three other participants now.",
+      "## Feature Request\n- Request: Bulk automate API versioning workflows capability in API settings\n- Requester: P-101\n- Use Case: Team processes 200+ items daily; API versioning only supports one-at-a-time\n- Priority: High \u2014 workaround is manual and error-prone\n- Similar Requests: Heard from 3 other participants in previous sessions\n- Suggested Implementation: Add multi-select + batch automate API versioning workflows to API versioning",
+      "- API for invoice download\n- P-099 wants to automate batch process items via invoice download\n- engineering team would build scripts\n- enterprise accounts asking too\n- REST endpoints needed",
+      "\"If this worked like Google Docs where my whole team could be in here at once, that would be incredible\" \u2014 on collaborative customize mobile dashboard to fit their needs via mobile dashboard in mobile section."
+    ],
+    "backlog_items": [
+      {
+        "title": "SCIM 2.0 automated user provisioning",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Configurable password policies",
+        "status": "deprecated",
+        "priority": "p3"
+      },
+      {
+        "title": "Enterprise SSO with SAML and OIDC",
+        "status": "shipped",
+        "priority": "p0"
+      },
+      {
+        "title": "Team-based access control and workspaces",
+        "status": "in_progress",
+        "priority": "p1"
+      },
+      {
+        "title": "Guest and external collaborator accounts",
+        "status": "shipped",
+        "priority": "p2"
+      },
+      {
+        "title": "Multi-factor authentication enforcement",
+        "status": "shipped",
+        "priority": "p0"
+      },
+      {
+        "title": "Custom role and permission builder",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Searchable user directory with org chart",
+        "status": "planned",
+        "priority": "p3"
+      },
+      {
+        "title": "Custom role and permission builder",
+        "status": "shipped",
+        "priority": "p1"
+      },
+      {
+        "title": "Team-based access control and workspaces",
+        "status": "in_progress",
+        "priority": "p2"
+      },
+      {
+        "title": "Guest and external collaborator accounts",
+        "status": "in_progress",
+        "priority": "p2"
+      }
+    ],
+    "gaps": []
+  }
+}
